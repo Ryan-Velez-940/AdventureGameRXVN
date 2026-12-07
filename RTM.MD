@@ -92,3 +92,15 @@
 | AGB-FR-005–006; AGB-NFR-006 | Guarded room display; existing command-start Grue logic | Player-based dark-room display and Grue regression tests (expected) | IMPLEMENTED—UNVERIFIED | Creature details remain concealed without illumination. |
 | AGB-RULE-003; AGB-NFR-002–003 | Player condition and clear encounter messages | Wounded retreat and malformed-command regressions (expected) | PARTIAL | Persistent Player condition is added; full-game rules remain in progress. |
 | AGB-NFR-005 | Existing source project, test project, and run instructions | `dotnet build`, `dotnet test`, `dotnet run` (expected) | PARTIAL | Final repository delivery remains a later course requirement. |
+## Lesson 09
+
+| Requirement / Reference | Implementation / Artifact | Verification / Evidence | Status | Notes |
+| --- | --- | --- | --- | --- |
+| AGB-FR-012 | `Item.TryUse`, `UseCommand.Execute`, Player inventory selection | Virtual-use and command scenarios (expected) | IMPLEMENTED—UNVERIFIED | A well-formed USE delegates to the selected carried Item. |
+| AGB-FR-013 | Lamp, Potion, and Weapon overrides; Player recovery | Lamp, healthy/wounded Potion, and Weapon tests (expected) | IMPLEMENTED—UNVERIFIED | Healing consumes Potion only on success. |
+| AGB-FR-020 | `Goblin.TryDefeat`, existing `FindGuard`, `Player.TryMove` | Defeat, remote/unplaced, and post-defeat movement cases (expected) | IMPLEMENTED—UNVERIFIED | The previously guarded exit becomes passable. |
+| AGB-FR-006–007 | Existing Grue check, Lamp exception, Lamp override | Dark unsafe USE and Lamp toggle regressions (expected) | IMPLEMENTED—UNVERIFIED | Grue evaluation remains before normal use. |
+| AGB-FR-009–011; AGB-RULE-001–002 | Room placements and Player TAKE/DROP/consumption | Potion identity and Weapon retention assertions (expected) | IMPLEMENTED—UNVERIFIED | Consumed Potion leaves inventory; ordinary transfers remain. |
+| AGB-RULE-003–005 | Player and Goblin state transitions; base fallback and overrides | Repeat-use and persistent removal cases (expected) | IMPLEMENTED—UNVERIFIED | Different Items respond differently to USE. |
+| AGB-NFR-002–004 | USE feedback; automated and manual scenarios | Expected normal, rejected, and interrupted outcomes | PARTIAL | Demonstrations are specified; full course scenario includes Treasure and Victory. |
+| AGB-NFR-005 | Cumulative source and build instructions | `dotnet build` and `dotnet test` prescribed; not executed here | PARTIAL | Final repository buildability remains a course-end deliverable. |
