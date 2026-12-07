@@ -56,3 +56,16 @@
 | AGB-FR-002, AGB-FR-005 | `HasLight`, `ShowRoom(Player)`, GO/LOOK display calls | Captured *Archive* output with carried and dropped active *Lamp* (expected) | IMPLEMENTED—UNVERIFIED | Both inventory and current-room *Lamp*s contribute illumination. |
 | AGB-FR-006 | Inline reactivation exception and centralized *Grue* branch | Reactivation with LOOK, unsafe USE, malformed USE, and SOUTH retreat after switch-off (expected) | IMPLEMENTED—UNVERIFIED | Light is checked before exceptional action tests. |
 | AGB-FR-007 | `Lamp.Toggle`, `Player.FindItem`, `UseCommand` | On/off, dropped-*Lamp* illumination and recovery
+## Lesson 06
+
+| Requirement / Reference | Implementation / Artifact | Verification / Evidence | Status | Notes |
+| --- | --- | --- | --- | --- |
+| AGB-FR-001–004 | Storage connection, Door association, `Player.TryMove` | Door-state and blocked/allowed movement tests; play path (expected) | IMPLEMENTED—UNVERIFIED | The Room graph remains reciprocal; movement is blocked while Door is closed. |
+| AGB-FR-014 | `Door.IsLocked`, `Door.IsOpen`, guarded `TryOpen` | Locked-door direct tests and manual attempt (expected) | PARTIAL | Locked Door implemented; the required treasure chest is not yet present. |
+| AGB-FR-015 | Compatible Item reference, `Door.TryOpen`, `OpenCommand` | Exact-key and non-consumption test; play path (expected) | PARTIAL | Door slice supports inventory checking and unlocking; the final chest is not yet implemented. |
+| AGB-FR-016 | Unlocked and repeated Door opening | Unlocked-door and repeated-OPEN assertions (expected) | PARTIAL | Door slice implemented; other openable objects are not yet built. |
+| AGB-FR-005–007 | Existing `HasLight`, Lamp, command-start hazard | Archive visibility and OPEN-in-darkness scenarios (expected) | IMPLEMENTED—UNVERIFIED | Inherited illumination and Grue behavior are preserved. |
+| AGB-RULE-001–003 | Existing item transfers, shared Door instance, guarded state | Identity and state-persistence tests (expected) | IMPLEMENTED—UNVERIFIED | Key remains carried, and Door state persists without duplicated objects. |
+| AGB-RULE-004 | `OpenCommand` ordinary target lookup and Door failures | Missing-target and wrong-Key scenarios (expected) | PARTIAL | OPEN handles unsupported targets; additional final-game capabilities remain. |
+| AGB-NFR-002–003, AGB-NFR-006 | OPEN feedback, grammar and interrupted-attempt narration | Console-input and Grue precedence tests (expected) | PARTIAL | Other final-game commands remain deferred. |
+| AGB-NFR-005 | Existing source and test projects | `dotnet build`, `dotnet test`, `dotnet run` steps (expected) | PARTIAL | Final repository delivery is a course-end requirement. |
