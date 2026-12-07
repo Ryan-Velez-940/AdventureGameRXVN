@@ -22,7 +22,7 @@ public class GoCommand : ICommand
         Console.WriteLine(message);
         if (moved)
         {
-            Program.ShowRoom(player.CurrentRoom);
+            Program.ShowRoom(player);
         }
         else
         {

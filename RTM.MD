@@ -37,3 +37,22 @@
 | AGB-FR-024 | Grue defeat exits the command loop | `GrueCommandTests` fatal movement and TAKE paths | PARTIAL | Grue defeat is implemented; other causes of defeat are not introduced here. |
 | AGB-FR-002 | Lit-room `ShowRoom`, guarded dark displays | Enter dark Archive; LOOK in Gallery | PARTIAL | Full visibility behavior will include active light sources. |
 | AGB-NFR-006 | `DescribeGrueEncounter` with command-sensitive text | GO, DROP and INVENTORY scenarios | IMPLEMENTED—UNVERIFIED | Exact wording is illustrative. |
+## Lesson 04
+
+| Requirement / Reference | Implementation / Artifact | Verification / Evidence | Status | Notes |
+| --- | --- | --- | --- | --- |
+| AGB-FR-001–004 | Inherited Room/Player operations; GO and LOOK command classes | Movement and console regression scenarios | PARTIAL | Existing dungeon slice retained; blocked doors are later requirements. |
+| AGB-FR-005–006 | Inherited lighting and return direction; centralized Grue branch | Existing Grue tests; fatal/retreat manual scenarios | PARTIAL | Lamp illumination and reactivation remain deferred. |
+| AGB-FR-008–011; AGB-RULE-001–003 | Player inventory and transfers delegated by TAKE/DROP | `CommandDispatchTests`, inherited item identity tests | IMPLEMENTED—UNVERIFIED | No new physical-item representation or transfer rule. |
+| AGB-FR-024 | Existing Grue termination in `Program.Main` | Fatal GO/TAKE console tests | PARTIAL | Grue defeat only; other defeat conditions remain outside this slice. |
+| AGB-FR-025 | `QUIT` retained in `Program.Main` | Quit and EOF scenarios from existing tests and manual runs | IMPLEMENTED—UNVERIFIED | Same voluntary end-of-session behavior. |
+| AGB-NFR-001–003 | Verb lookup, per-command syntax checks, preserved domain errors | Malformed/unknown syntax and lit-room error scenarios | PARTIAL | Current six-command vocabulary only. |
+| AGB-NFR-006 | `ICommand.DescribeInterruptedAttempt` implementations | Added narrative assertions and manual Grue scenarios | IMPLEMENTED—UNVERIFIED | Narration is command-sensitive; exact wording remains illustrative. |
+| AGB-NFR-005 | Existing C# application and xUnit solution | `dotnet build` and `dotnet test` steps | IMPLEMENTED—UNVERIFIED | Run the commands to record actual results. |
+## Lesson 05
+
+| Requirement / Reference | Implementation / Artifact | Verification / Evidence | Status | Notes |
+| --- | --- | --- | --- | --- |
+| AGB-FR-002, AGB-FR-005 | `HasLight`, `ShowRoom(Player)`, GO/LOOK display calls | Captured *Archive* output with carried and dropped active *Lamp* (expected) | IMPLEMENTED—UNVERIFIED | Both inventory and current-room *Lamp*s contribute illumination. |
+| AGB-FR-006 | Inline reactivation exception and centralized *Grue* branch | Reactivation with LOOK, unsafe USE, malformed USE, and SOUTH retreat after switch-off (expected) | IMPLEMENTED—UNVERIFIED | Light is checked before exceptional action tests. |
+| AGB-FR-007 | `Lamp.Toggle`, `Player.FindItem`, `UseCommand` | On/off, dropped-*Lamp* illumination and recovery
