@@ -16,6 +16,11 @@ public class Program
         entrance.Connect(EAST, gallery);
         gallery.Connect(NORTH, archive);
 
+        // Unlocked, closed door (AGB-FR-014 and AGB-FR-016): opens without a key.
+        Room cellar = new Room("Cellar", "A cool cellar with a low arched ceiling.");
+        entrance.Connect(WEST, cellar);
+        entrance.AttachDoor(WEST, new Door("Wooden Door"));
+
         Room storage = new Room("Storage", "A small storeroom with stacked wooden crates.");
         gallery.Connect(EAST, storage);
 
